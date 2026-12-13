@@ -13,3 +13,4 @@ Build from web in PowerShell with Node 22.18 and pnpm 10.
 
 Publish the contents of dist at the gh-pages branch root, preserving existing custom domain configuration if applicable. The supplied Pages archive already includes the fallback and static data.
 
+Run node pages.mjs after the build to generate direct links for all routes.
