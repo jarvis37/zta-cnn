@@ -1,0 +1,25 @@
+﻿.benchTop{background:#192535;color:#eef3fb;border-radius:20px;padding:clamp(18px,4vw,40px);margin:20px 0 36px;font-size:16px;line-height:1.6}
+.benchTag,.benchRow b{font:600 13px var(--font-mono);color:#8ee4ce;letter-spacing:.05em}
+.benchStats,.benchTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0;font-size:14px}
+.benchTiles div{padding:14px;background:#eeecfa;border-radius:12px}
+.benchStats strong,.benchTiles strong{display:block;font-size:clamp(21px,2.3vw,35px);letter-spacing:-.04em}
+.bench h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.25;margin:30px 0 14px}
+.bench p,.benchTop p{font-size:16px;line-height:1.65;margin:14px 0;color:#495566}
+.benchTop p{color:#c4d3e6}
+.benchTop a{color:#8ee4ce;font-weight:600}
+.benchTabs,.benchLinks{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.benchTabs button{border-radius:20px;border:1px solid #728197;padding:6px 14px;cursor:pointer;font-size:14px}
+.benchTabs [aria-pressed=true]{background:#cecbff;color:#172333}
+.benchRow{display:grid;grid-template-columns:minmax(70px,120px) 1fr 64px;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+.benchRow div{background:#354255;border-radius:5px}
+.benchRow i{display:block;height:11px;background:#8ee4ce;border-radius:5px;min-width:2px}
+.benchRow b{text-align:right}
+.benchLinks a{color:#5142ab;text-decoration:underline;padding:8px;overflow-wrap:anywhere}
+@media(max-width:780px){.benchStats,.benchTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.benchRow{grid-template-columns:80px 1fr 60px}}
+@media(max-width:760px){
+ main table.list{display:block;max-width:100%;overflow-x:auto}
+ main section,main section>*{min-width:0;max-width:100%}
+ main section{overflow-x:auto}
+ main h1,main h2,main p{overflow-wrap:anywhere}
+ main .benchTop{overflow-wrap:normal}
+}

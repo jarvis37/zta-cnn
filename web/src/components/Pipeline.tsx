@@ -5,7 +5,7 @@ const STEPS = [
   { t: 'Quantize', s: 'Per-tensor int8', d: 'TF2 post-training quantization', done: true },
   { t: 'Rewrite', s: 'int8 → uint8', d: 'The TF1-style format ztachip reads', done: true },
   { t: 'Check', s: 'Compatibility linter', d: 'Rules traced to ztachip C++', done: true },
-  { t: 'Deploy', s: 'ztachip on FPGA', d: 'Phase II · December', done: false },
+  { t: 'Deploy', s: 'ztachip on FPGA', d: 'ZedBoard verified', done: true },
 ]
 
 /** Five numbered columns separated by hairlines; the Phase II step is quiet. */

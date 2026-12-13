@@ -1,38 +1,38 @@
+import Bench from '@/Bench'
 import ZedBoard from '@/components/ZedBoard'
 import { Empty, Figure, MonoLabel, PageHeader, SafetyLabel, Section, SourceButton } from '@/components/ui'
 import { useApi } from '@/lib/api'
 import type { Golden } from '@/lib/types'
 
 export const PORT_STEPS: { t: string; d: string; ref?: string }[] = [
-  { t: 'Memory', d: 'Replace the Arty’s MIG DDR controller with the Zynq PS DDR through an S_AXI_HP port.', ref: 'HW/examples/GHRD/main.v' },
-  { t: 'Bus width', d: 'HP ports are 64-bit, so set exmem_data_width_c to 64; the reference design uses 128.', ref: 'HW/src/config.vhd:55' },
-  { t: 'Board I/O', d: 'Drop the Arty-only Ethernet IP, re-pin the XDC for ZedBoard Pmods, clock from FCLK through an MMCM.' },
-  { t: 'Software', d: 'Rebase RAM in SW/linker.ld onto the PS-DDR window and keep NUM_PCORE at 4.' },
-  { t: 'Fit check first', d: 'The Z-7020 has about 84% of the Arty A7-100T’s LUTs and ztachip’s utilisation is unpublished, so synthesis comes first. With an Arty A7-100T, the reference flow is used directly.' },
+  { t: 'DDR', d: 'Zynq processing system DDR connects through the 64-bit AXI HP0 port.' },
+  { t: 'Compute', d: 'Four ZTA cores run tiled uint8 convolutions with RISC-V coordination.' },
+  { t: 'Validation', d: 'All 100,000 score bytes matched across 10,000 images.' },
+  { t: 'Latency', d: '27.85 ms per image on ZTA versus 39.43 ms on Cortex-A9.' },
+  { t: 'Webcam', d: 'Double-buffered JTAG delivered 22.67 FPS with a visible preview.' },
 ]
-
 export const TIMELINE = [
-  { p: 'Phase I', w: 'Oct 4–6', d: 'Software toolchain, trained and quantized models, compatibility proof, CPU baseline, this site', done: true },
-  { p: 'Phase II', w: 'Oct–Nov', d: 'Quantization-aware training, width sweep, ZedBoard synthesis and port' },
-  { p: 'Phase III', w: 'Nov', d: 'Model in ztachip firmware, test_cifar10 on the board, camera to 32×32 resize chain' },
-  { p: 'Phase IV', w: 'Dec', d: 'On-board accuracy, latency, power and FPGA resources against the CPU; final report' },
+ {p:'Phase I',w:'Oct',d:'Model training, integer conversion and compatibility checks',done:true},
+ {p:'Phase II',w:'Dec',d:'Vivado integration and hardware validation',done:true},
+ {p:'Phase III',w:'Dec',d:'Vitis CPU baseline, layer timings and live webcam classification',done:true},
+ {p:'Phase IV',w:'Next',d:'Direct power measurements at the board input',done:false},
 ]
-
 export default function Hardware() {
   const { data: G } = useApi<Golden>('/api/golden')
   return (
     <>
-      <PageHeader eyebrow="Evidence · Hardware plan" title="From a verified file to the ZedBoard">
-        <p>ztachip’s neural-network path cannot run on a PC or in its RTL simulator, so hardware numbers come only from the board; nothing has run on the FPGA yet.</p>
-      </PageHeader>
+      <PageHeader eyebrow="Hardware · Zynq-7020" title="ZTA and Cortex-A9 on the same board">
+ <p>We timed the same quantized network on both processors and verified the results against an independent reference.</p>
+ </PageHeader>
+ <Bench />
 
-      <Section kicker="01 / Proposed system">
-        <Figure caption="ztachip sits in the programmable logic and reaches the PS-side DDR through a 64-bit high-performance AXI port. Camera and VGA are optional for the golden test.">
+      <Section kicker="Architecture / Optional Pmod paths shown">
+        <Figure caption="ztachip sits in the programmable logic and reaches the PS-side DDR through a 64-bit high-performance AXI port. The live test used the laptop camera and JTAG. The Pmod paths shown are optional.">
           <ZedBoard />
         </Figure>
       </Section>
 
-      <Section kicker="02 / Porting ztachip">
+      <Section kicker="Implementation">
         <ol>
           {PORT_STEPS.map((s, i) => (
             <li key={s.t} className="grid grid-cols-[48px_170px_1fr_auto] items-baseline gap-3 border-b border-line/70 py-3 max-md:grid-cols-[48px_1fr]">
@@ -47,7 +47,7 @@ export default function Hardware() {
         </ol>
       </Section>
 
-      <Section kicker="03 / Golden test vectors" detail={G ? `${G.vectors.length} vectors` : undefined}>
+      <Section kicker="Golden test vectors" detail={G ? `${G.vectors.length} vectors` : undefined}>
         <p className="mb-5 max-w-3xl text-secondary text-ink-2">
           One test image per class as a 24-bit BMP, the format ztachip’s CreateWithBitmap reads, each with the expected raw uint8
           output in the format of ztachip’s own classifier.bin. An on-board test_cifar10() prints the top class, the largest byte
@@ -66,7 +66,7 @@ export default function Hardware() {
         ) : <Empty title="Not generated yet">Created by <code className="inline-code">make export</code> after training.</Empty>}
       </Section>
 
-      <Section kicker="04 / Timeline">
+      <Section kicker="Timeline">
         <ol>
           {TIMELINE.map((t) => (
             <li key={t.p} className="grid grid-cols-[110px_90px_1fr_auto] items-baseline gap-3 border-b border-line/70 py-3 max-md:grid-cols-[110px_1fr]">

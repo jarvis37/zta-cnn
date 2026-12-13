@@ -1,3 +1,4 @@
+import { BoardSummary } from '@/Bench'
 import { ArrowRight, Cpu, Layers, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
 import { Link } from 'react-router'
 import Pipeline from '@/components/Pipeline'
@@ -11,7 +12,7 @@ export const CONTRIBUTIONS = [
   { icon: Wrench, t: 'int8 → uint8 rewriter', d: 'TensorFlow 2 no longer produces the uint8 models ztachip runs. The rewriter maps q → q+128 and zp → zp+128, so every real value stays identical.' },
   { icon: ShieldCheck, t: 'Compatibility checker', d: 'One rule per hardware constraint, each traced to the line of ztachip C++ that imposes it. It accepts ztachip’s own MobileNet and rejects the textbook CNN.' },
   { icon: Sparkles, t: 'Evaluation', d: 'Accuracy at every quantization stage, confusion matrices, calibration, Grad-CAM, robustness to camera noise, CPU latency and a cost model.' },
-  { icon: Cpu, t: 'Phase II package', d: 'The deployable model, labels, golden test vectors in ztachip’s own test format, and an on-board test for the ZedBoard.' },
+  { icon: Cpu, t: 'Board deployment', d: 'The deployable model, labels, golden test vectors in ztachip’s own test format, and an on-board test for the ZedBoard.' },
 ]
 
 export const CREDITS: [string, string][] = [
@@ -31,12 +32,13 @@ export default function Overview() {
   const m = M?.[dm]
   return (
     <>
-      <PageHeader eyebrow="Minor project · Phase I · CIFAR-10" title="A CNN co-designed to run on an open-source FPGA accelerator">
+      <PageHeader eyebrow="ZedBoard · Hardware validated · CIFAR-10" title="CIFAR-10 on the ZedBoard">
         <p>
           We train image classifiers that fit the exact operators and number format of <strong>ztachip</strong>, an
           open-source RISC-V AI accelerator, and build the tools that prove a model will run on it before it reaches the board.
         </p>
       </PageHeader>
+      <BoardSummary />
 
       <Section>
         <MonoLabel>{MODEL_NAMES[dm]} · CIFAR-10 test set · 10,000 images</MonoLabel>
@@ -44,7 +46,7 @@ export default function Overview() {
           <span className="num font-mono text-[44px] font-semibold leading-none tracking-[-0.02em] text-ink">
             {m ? `${(m.variants.uint8.top1 * 100).toFixed(1)}%` : '—'}
           </span>
-          <span className="text-body text-ink-2">accuracy in the uint8 format ztachip executes</span>
+          <span className="text-body text-ink-2">software model accuracy before board deployment</span>
         </div>
         <div className="mt-7">
           <FigureStrip items={[
@@ -83,7 +85,7 @@ export default function Overview() {
 
       <Section kicker="02 / Approach" title="From training to a board-ready file.">
         <Pipeline />
-        <p className="mt-3 text-secondary text-ink-2">Steps 01–04 are built and tested. Step 05 runs on the FPGA in Phase II.</p>
+        <p className="mt-3 text-secondary text-ink-2">Steps 01–04 are built and tested. Step 05 now runs on the ZedBoard.</p>
       </Section>
 
       <Section kicker="03 / Contributions" title="What we built.">
@@ -104,7 +106,7 @@ export default function Overview() {
           <thead><tr><th>ztachip · Vuong Nguyen · Apache-2.0</th><th>This project</th></tr></thead>
           <tbody>{CREDITS.map(([a, b], i) => <tr key={i}><td className="text-secondary text-ink-2">{a}</td><td className="text-body">{b}</td></tr>)}</tbody>
         </table>
-        <p className="mt-4 text-secondary text-ink-2">Nothing has run on an FPGA yet. Hardware results come in Phase II (December).</p>
+        <p className="mt-4 text-secondary text-ink-2">The board implementation uses a custom tiled uint8 kernel. See Hardware for measurements and limitations.</p>
       </Section>
     </>
   )

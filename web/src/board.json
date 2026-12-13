@@ -1,0 +1,96 @@
+{
+  "series": [
+    [
+      {
+        "name": "Cortex-A9",
+        "ms": 39.42617806328691
+      },
+      {
+        "name": "ZTA original",
+        "ms": 27.963684182368162
+      },
+      {
+        "name": "ZTA tuned",
+        "ms": 27.850482363474754
+      }
+    ],
+    [
+      {
+        "name": "Input",
+        "ms": 0.189517227205243
+      },
+      {
+        "name": "Conv 1",
+        "ms": 1.5266744320366754
+      },
+      {
+        "name": "Conv 2",
+        "ms": 6.706230687096811
+      },
+      {
+        "name": "Conv 3",
+        "ms": 3.354523579772644
+      },
+      {
+        "name": "Conv 4",
+        "ms": 6.315121026442352
+      },
+      {
+        "name": "Conv 5",
+        "ms": 3.1608002300195914
+      },
+      {
+        "name": "Conv 6",
+        "ms": 6.130294565034898
+      },
+      {
+        "name": "Pool",
+        "ms": 0.34255811892872373
+      },
+      {
+        "name": "Conv 7",
+        "ms": 0.12476249693761801
+      }
+    ],
+    [
+      {
+        "name": "1 core",
+        "ms": 85.21434693539283
+      },
+      {
+        "name": "2 cores",
+        "ms": 47.02454199948773
+      },
+      {
+        "name": "4 cores",
+        "ms": 27.96214336901893
+      }
+    ]
+  ],
+  "area": [
+    [
+      1,
+      26059,
+      36554,
+      91,
+      29
+    ],
+    [
+      2,
+      30742,
+      41093,
+      99,
+      38
+    ],
+    [
+      4,
+      39878,
+      50174,
+      115,
+      56
+    ]
+  ],
+  "fps": "22.67",
+  "gui": "22.67",
+  "caption": "The visible preview delivered 1,360 predictions in 60 seconds after warmup. Three 20-second windows reached 18.60, 24.55 and 24.85 FPS. A separate dimmer run with the window hidden averaged 10.67 FPS. Lighting and camera exposure can affect capture rate. Neither run measured accuracy."
+}

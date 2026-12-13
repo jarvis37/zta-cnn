@@ -194,7 +194,7 @@ function useSlides() {
       node: <div className="h-[508px] overflow-auto [zoom:1.1]"><DemoPanel compact autoRun /></div>,
     },
     {
-      kicker: 'Phase II · December', title: 'Deploying on the ZedBoard',
+      kicker: 'Hardware results', title: 'ZedBoard results',
       node: (
         <div className="grid grid-cols-[1.35fr_1fr] gap-14">
           <ZedBoard />
@@ -245,7 +245,7 @@ function useSlides() {
     <div key="title" className="flex h-full flex-col justify-between px-[104px] py-[80px]">
       <div className="flex items-center gap-3"><Logo className="h-8 w-8" /><span className="text-[26px] font-bold tracking-[-0.01em] text-ink">{PROJECT.short}</span></div>
       <div>
-        <Label>Minor project · Phase I evaluation · {PROJECT.date}</Label>
+        <Label>Minor project · Hardware evaluation · December 2026</Label>
         <h1 className="mt-6 max-w-[1250px] text-[64px] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">{PROJECT.title}</h1>
         <p className="mt-7 max-w-[1050px] text-[26px] leading-snug text-ink-2">CIFAR-10 image classification co-designed for ztachip, an open-source RISC-V AI accelerator for FPGAs.</p>
       </div>
