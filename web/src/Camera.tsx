@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 const labels=['Airplane','Automobile','Bird','Cat','Deer','Dog','Frog','Horse','Ship','Truck']
 export default function Camera(){
  const [pin,code]=useState('')
@@ -20,7 +20,11 @@ export default function Camera(){
   if(busy)return
   const v=video.current!,preview=screen.current!
   let ws:WebSocket|undefined,stream:MediaStream|undefined,closed=false,timer=0,frame=0
-  let prev:ImageData|undefined,cur:ImageData|undefined
+  // One image executing on the FPGA, one request in transport.
+  // A "primed" reply starts execution without retiring a prediction.
+  const pending:ImageData[]=[]
+  let primed=false,latest:ImageData|undefined
+  const bytes=new Uint8Array(3072)
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=32
   const ctx=canvas.getContext('2d',{willReadFrequently:true})!
@@ -39,18 +43,26 @@ export default function Camera(){
   }
   stop.current=()=>end()
   active(true);status('Connecting to the local bridge…')
+  function sendLatest(){
+   if(!latest||closed||ws?.readyState!==WebSocket.OPEN||pending.length>=2)return
+   const image=latest
+   latest=undefined
+   const rgba=image.data
+   for(let i=0;i<1024;i++){
+    bytes[i]=rgba[4*i];bytes[i+1024]=rgba[4*i+1];bytes[i+2048]=rgba[4*i+2]
+   }
+   pending.push(image)
+   ws.send(bytes)
+  }
   function capture(){
    if(closed)return
    frame=v.requestVideoFrameCallback(()=>{
     if(closed||ws?.readyState!==WebSocket.OPEN)return
     const w=v.videoWidth,h=v.videoHeight,d=Math.min(w,h)
     ctx.drawImage(v,(w-d)/2,(h-d)/2,d,d,0,0,32,32)
-    cur=ctx.getImageData(0,0,32,32)
-    const bytes=new Uint8Array(3072)
-    for(let i=0;i<1024;i++){
-     bytes[i]=cur.data[4*i];bytes[i+1024]=cur.data[4*i+1];bytes[i+2048]=cur.data[4*i+2]
-    }
-    ws.send(bytes)
+    latest=ctx.getImageData(0,0,32,32)
+    sendLatest()
+    capture()
    })
   }
   const offline='Bridge unavailable. Run Website.cmd and allow local network access if prompted.'
@@ -66,7 +78,7 @@ export default function Camera(){
     clearTimeout(timer)
     status('Board verified · waiting for camera access')
     try{
-     const media=await navigator.mediaDevices.getUserMedia({video:true,audio:false})
+     const media=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false})
      if(closed){media.getTracks().forEach(t=>t.stop());return}
      stream=media;v.srcObject=media
      media.getVideoTracks()[0].onended=()=>end('Camera disconnected.')
@@ -77,15 +89,15 @@ export default function Camera(){
     }catch{end('Camera unavailable. Check browser permissions and close other camera apps.')}
     return
    }
-   if(e.data==='primed'){prev=cur;capture();return}
-   if(!prev||!(e.data instanceof ArrayBuffer)||e.data.byteLength!==10){end('Invalid board response.');return}
+   if(e.data==='primed'&&!primed){primed=true;return}
+   const prev=pending.shift()
+   if(!primed||!prev||!(e.data instanceof ArrayBuffer)||e.data.byteLength!==10){end('Invalid board response.');return}
    output.putImageData(prev,0,0)
-   prev=cur
+   sendLatest()
    rank(Array.from(new Uint8Array(e.data)))
    n++;total++
    const now=performance.now()
    if(now-since>=1000){metrics((1000*n/(now-since)).toFixed(1)+' FPS · '+total+' predictions');since=now;n=0}
-   capture()
   }
  }
  return <section className="benchTop">
