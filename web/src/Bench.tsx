@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import run from './board.json'
 import './board.css'
@@ -8,7 +8,7 @@ export function BoardSummary(){
  <div className="benchTag">ZEDBOARD &nbsp; / &nbsp; XC7Z020 &nbsp; · &nbsp; 13 DEC 2026</div>
  <div className="benchStats">{[['88.31%','CIFAR-10 top 1'],['27.85 ms','ZTA inference'],['1.42×','vs. Cortex-A9'],[run.fps+' FPS','Live camera']].map(([v,k])=><div key={k}><strong>{v}</strong>{k}</div>)}</div>
  <p>All 100,000 output bytes matched the integer reference across 10,000 test images. The camera benchmark measures a separate, unlabeled stream.</p>
- <Link to="/hardware">Explore the board measurements →</Link>
+ <Link to="/hardware">Explore the board measurements →</Link> <Link className="block" to="/demo">Try live camera →</Link>
  </div>
 }
 export default function Bench(){
@@ -26,7 +26,7 @@ export default function Bench(){
  <h2>What the webcam delivers</h2>
  <p>The laptop crops the center square and sends planar 32 × 32 RGB frames over J17. Two DDR buffers let the FPGA classify one image while the next transfers. The laptop pairs each returned score vector with its input.</p>
  <div className="benchTiles">{[[run.fps,'Live classifications/s'],[run.gui,'Preview updates/s'],['27.63','Replay images/s'],['35.91','Compute-only images/s']].map(([val,label])=><div key={label}><strong>{val}</strong>{label}</div>)}</div>
- <p>{run.caption} Sequential USB replay reached 17.69 images/s. Pipelining reached 27.63 on the same 200 images per pass, with zero mismatched scores. The browser demo uses the software model.</p>
+ <p>{run.caption} Sequential USB replay reached 17.69 images/s. Pipelining reached 27.63 on the same 200 images per pass, with zero mismatched scores. The live camera requires the local USB bridge.</p>
  <h2>What fits on the XC7Z020</h2>
  <div style={{overflowX:'auto'}}><table className="list"><thead><tr>{['Physical cores','LUTs','Registers','BRAM tiles','DSPs'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{run.area.map(r=><tr key={r[0]}>{r.map((x,i)=><td key={i}>{x.toLocaleString('en-US')}</td>)}</tr>)}</tbody></table></div>
  <p>Vivado 2025.2 synthesis estimates above. Only the four-core build was routed and tested. After routing it used 74.03% of LUTs, 47.13% of registers, 82.14% of block RAM and 25.45% of DSPs. Setup slack rounded to 0.000 ns and hold slack was 0.034 ns.</p>
