@@ -34,8 +34,7 @@ export default function Overview() {
     <>
       <PageHeader eyebrow="ZedBoard · Hardware validated · CIFAR-10" title="CIFAR-10 on the ZedBoard">
         <p>
-          We train image classifiers that fit the exact operators and number format of <strong>ztachip</strong>, an
-          open-source RISC-V AI accelerator, and build the tools that prove a model will run on it before it reaches the board.
+          We trained a hardware-aware CNN and ran its seven convolution layers on four parallel ztachip cores. The laptop sends the pixels over USB and displays the ten scores returned by the ZedBoard.
         </p>
       </PageHeader>
       <BoardSummary />

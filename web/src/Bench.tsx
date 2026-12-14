@@ -8,7 +8,7 @@ export function BoardSummary(){
  <div className="benchTag">ZEDBOARD &nbsp; / &nbsp; XC7Z020 &nbsp; · &nbsp; 13 DEC 2026</div>
  <div className="benchStats">{[['88.31%','CIFAR-10 top 1'],['27.85 ms','ZTA inference'],['1.42×','vs. Cortex-A9'],[run.fps+' FPS','Live camera']].map(([v,k])=><div key={k}><strong>{v}</strong>{k}</div>)}</div>
  <p>All 100,000 output bytes matched the integer reference across 10,000 test images. The camera benchmark measures a separate, unlabeled stream.</p>
- <Link to="/hardware">Explore the board measurements →</Link> <Link className="block" to="/demo">Try live camera →</Link>
+ <Link to="/hardware">Explore the board measurements →</Link> <Link className="block" to="/demo">Classify an image or start the webcam →</Link>
  </div>
 }
 export default function Bench(){

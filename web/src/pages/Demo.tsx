@@ -1,14 +1,14 @@
-﻿import DemoPanel from '@/components/DemoPanel'
+import DemoPanel from '@/components/DemoPanel'
 import Camera from '@/Camera'
 import { PageHeader, Section } from '@/components/ui'
 export default function Demo(){
  return <>
   <PageHeader eyebrow="Project · Live demo" title="Classify an image on the ZedBoard">
-   <p>Connect a local board for live inference or explore the software predictions below.</p>
+   <p>Upload a CIFAR-10 image or an internet photo, or use the webcam. The local bridge programs the ZedBoard and returns the FPGA’s ten class scores.</p>
   </PageHeader>
   <Camera />
-  <Section kicker="Software demo" title="Compare FP32 and uint8">
+  <details><summary>Explore saved software predictions</summary><Section kicker="Software demo" title="Compare FP32 and uint8">
    <DemoPanel />
-  </Section>
+  </Section></details>
  </>
 }

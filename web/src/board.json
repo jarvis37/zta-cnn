@@ -90,7 +90,7 @@
       56
     ]
   ],
-  "fps": "22.67",
-  "gui": "22.67",
-  "caption": "The visible preview delivered 1,360 predictions in 60 seconds after warmup. Three 20-second windows reached 18.60, 24.55 and 24.85 FPS. A separate dimmer run with the window hidden averaged 10.67 FPS. Lighting and camera exposure can affect capture rate. Neither run measured accuracy."
+  "fps": "26.28",
+  "gui": "26.28",
+  "caption": "The browser received 1,577 predictions in 60 seconds after a five-second warm-up."
 }

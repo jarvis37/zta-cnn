@@ -9,13 +9,12 @@ export const PORT_STEPS: { t: string; d: string; ref?: string }[] = [
   { t: 'Compute', d: 'Four ZTA cores run tiled uint8 convolutions with RISC-V coordination.' },
   { t: 'Validation', d: 'All 100,000 score bytes matched across 10,000 images.' },
   { t: 'Latency', d: '27.85 ms per image on ZTA versus 39.43 ms on Cortex-A9.' },
-  { t: 'Webcam', d: 'Double-buffered JTAG delivered 22.67 FPS with a visible preview.' },
+  { t: 'Webcam', d: 'Double-buffered JTAG delivered 26.28 predictions/s in the recorded 60-second browser test.' },
 ]
 export const TIMELINE = [
  {p:'Phase I',w:'Oct',d:'Model training, integer conversion and compatibility checks',done:true},
  {p:'Phase II',w:'Dec',d:'Vivado integration and hardware validation',done:true},
  {p:'Phase III',w:'Dec',d:'Vitis CPU baseline, layer timings and live webcam classification',done:true},
- {p:'Phase IV',w:'Next',d:'Direct power measurements at the board input',done:false},
 ]
 export default function Hardware() {
   const { data: G } = useApi<Golden>('/api/golden')
